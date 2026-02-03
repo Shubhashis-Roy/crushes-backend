@@ -1,8 +1,9 @@
-import { register, login, logout, deleteUser } from './auth.controller';
+import { register, login, logout } from './auth.controller';
 import { getChatUsersList, chatting } from './chat.controller';
-import { getUserProfile, updateProfile } from './profile.controller';
+import { getUserProfile, updateProfile, deleteUser } from './profile.controller';
 import { sendConnection, reviewConnection, deleteIgnoredRejectedUsers } from './request.controller';
-import { getFeed, getAllConnection, getReceivedConnection } from './user.controller';
+import { getAllConnection, getReceivedConnection } from './user.controller';
+import { getFeed } from './feed.controller';
 import { healthCheck } from './health.controller';
 
 export {

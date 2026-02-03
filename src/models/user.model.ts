@@ -19,7 +19,6 @@ const photoSchema = new Schema<IPhotos>(
   {
     url: {
       type: String,
-      // required: true,
       validate: {
         validator: (value: string) => validator.isURL(value),
         message: (props: TypedValidatorProps<string[]>) =>
@@ -28,7 +27,6 @@ const photoSchema = new Schema<IPhotos>(
     },
     public_id: {
       type: String,
-      required: true,
     },
   },
   { _id: false }
@@ -68,12 +66,10 @@ const userSchema = new Schema<IUser>(
     },
     dateOfBirth: {
       type: String,
-      required: true,
       match: /^\d{2}\/\d{2}\/\d{4}$/,
     },
     city: {
       type: String,
-      required: true,
     },
 
     gender: {

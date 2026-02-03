@@ -3,8 +3,6 @@ import bcrypt from 'bcrypt';
 import { validateSignUpData } from '../utils/validation';
 import { Request, Response } from 'express';
 import User from '@/models/user.model';
-import Chat from '@/models/chat.model';
-import ConnectionRequest from '@/models/connectionRequest.model';
 
 const register = async (req: Request, res: Response): Promise<void> => {
   // Encryt the password
@@ -103,30 +101,4 @@ const logout = async (req: Request, res: Response) => {
     .send('Logout Successful!!');
 };
 
-const deleteUser = async (req: Request, res: Response) => {
-  if (!req.user) {
-    return res.status(401).json({ message: 'Unauthorized: user not found in request' });
-  }
-  const userId = req.user._id;
-
-  try {
-    const deleteUser = await User.findByIdAndDelete(userId);
-
-    if (!deleteUser) {
-      return res.status(404).json({ message: 'User not found' });
-    }
-
-    await ConnectionRequest.findOneAndDelete({
-      $or: [{ fromUserId: userId }, { toUserId: userId }],
-    });
-
-    await Chat.deleteMany({ 'messages.senderId': userId });
-
-    return res.status(200).json({ message: 'User deleted successfully' });
-  } catch (error) {
-    console.error('Error deleting user:', error);
-    return res.status(500).json({ message: 'Internal server error' });
-  }
-};
-
-export { register, login, logout, deleteUser };
+export { register, login, logout };

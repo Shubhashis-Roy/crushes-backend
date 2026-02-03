@@ -1,6 +1,5 @@
 import { Router } from 'express';
-import { register, login, logout, deleteUser } from '@/controller';
-import { userAuth } from '@/middlewares/auth';
+import { register, login, logout } from '@/controller';
 
 const authRouter = Router();
 
@@ -14,6 +13,5 @@ authRouter.post('/login', login);
 authRouter.post('/logout', logout);
 
 // Delete user
-authRouter.delete('/delete', userAuth, deleteUser);
 
 export default authRouter;

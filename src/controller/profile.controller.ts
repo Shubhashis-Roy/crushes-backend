@@ -4,6 +4,8 @@ import User from '@/models/user.model';
 import { IUser } from '@/types/models/user';
 // import { validateEditProfileData } from '../utils/validation';
 import { Request, Response } from 'express';
+import ConnectionRequest from '@/models/connectionRequest.model';
+import Chat from '@/models/chat.model';
 
 export interface AuthenticatedRequest extends Request {
   user?: IUser;
@@ -185,4 +187,31 @@ const addPhotos = async (req: Request, res: Response) => {
   }
 };
 
-export { getUserProfile, updateProfile, addPhotos };
+// Delete User
+const deleteUser = async (req: Request, res: Response) => {
+  if (!req.user) {
+    return res.status(401).json({ message: 'Unauthorized: user not found in request' });
+  }
+  const userId = req.user._id;
+
+  try {
+    const deleteUser = await User.findByIdAndDelete(userId);
+
+    if (!deleteUser) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    await ConnectionRequest.findOneAndDelete({
+      $or: [{ fromUserId: userId }, { toUserId: userId }],
+    });
+
+    await Chat.deleteMany({ 'messages.senderId': userId });
+
+    return res.status(200).json({ message: 'User deleted successfully' });
+  } catch (error) {
+    console.error('Error deleting user:', error);
+    return res.status(500).json({ message: 'Internal server error' });
+  }
+};
+
+export { getUserProfile, updateProfile, addPhotos, deleteUser };
